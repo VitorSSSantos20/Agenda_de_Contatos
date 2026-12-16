@@ -3,8 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'">
+
     <title>Agenda de Contatos</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,11 +31,13 @@
 
                 <div class="campo">
                     <label for="nome">Nome</label>
+
                     <input type="text" id="nome" placeholder="Digite o nome">
                 </div>
 
                 <div class="campo">
                     <label for="telefone">Telefone</label>
+
                     <input type="tel" id="telefone" placeholder="(99) 99999-9999">
                 </div>
 
@@ -56,6 +64,8 @@
         </section>
 
     </main>
+
+    <script src="renderer.js"></script>
 
 </body>
 
