@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain } = require('electron')
+const path = require('node:path')
 const { criarRepositorio } = require('./repositorio')
 const { criarService } = require('./service')
 
@@ -10,6 +11,7 @@ function criarJanela() {
         minHeight: 500,
         title: 'Agenda de Contatos',
         webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
             contextIsolation: true,
             nodeIntegration: false
         }
