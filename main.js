@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron')
+const { app, BrowserWindow, ipcMain, Menu } = require('electron')
 const path = require('node:path')
 const { criarRepositorio } = require('./repositorio')
 const { criarService } = require('./service')
@@ -17,7 +17,61 @@ function criarJanela() {
         }
     })
 
+    criarMenu(janela)
+
     janela.loadFile('index.html')
+}
+
+function criarMenu(janela) {
+    const modeloMenu = [
+        {
+            label: 'Arquivo',
+            submenu: [
+                {
+                    label: 'Novo contato',
+                    accelerator: 'CmdOrCtrl+N',
+                    click: () => {
+                        if (!janela.isDestroyed()) {
+                            janela.webContents.send('novo-contato')
+                        }
+                    }
+                },
+                {
+                    type: 'separator'
+                },
+                {
+                    label: 'Sair',
+                    role: 'quit'
+                }
+            ]
+        },
+        {
+            label: 'Editar',
+            submenu: [
+                { label: 'Desfazer', role: 'undo' },
+                { label: 'Refazer', role: 'redo' },
+                { type: 'separator' },
+                { label: 'Recortar', role: 'cut' },
+                { label: 'Copiar', role: 'copy' },
+                { label: 'Colar', role: 'paste' },
+                { label: 'Selecionar tudo', role: 'selectAll' }
+            ]
+        },
+        {
+            label: 'Exibir',
+            submenu: [
+                { label: 'Recarregar', role: 'reload' },
+                {
+                    label: 'Ferramentas do desenvolvedor',
+                    role: 'toggleDevTools'
+                }
+            ]
+        }
+    ]
+
+    const menu = Menu.buildFromTemplate(modeloMenu)
+
+    Menu.setApplicationMenu(menu)
 }
 
 function configurarIPC(service) {

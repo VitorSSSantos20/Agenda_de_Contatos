@@ -97,3 +97,7 @@ carregarContatos().catch(erro => {
     mostrarMensagem('Erro ao carregar os contatos.', false)
     console.error(erro)
 })
+window.api.aoNovoContato(() => {
+    limparMensagem()
+    campoNome.focus()
+})

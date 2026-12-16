@@ -8,6 +8,12 @@ contextBridge.exposeInMainWorld('api', {
 
     cadastrarContato: (nome, telefone) => {
         return ipcRenderer.invoke('cadastrar-contato', nome, telefone)
+    },
+
+    aoNovoContato: (callback) => {
+        ipcRenderer.on('novo-contato', () => {
+            callback()
+        })
     }
 
 })
