@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+/* Cabeçalho */
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #1e3a5f;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Área de cadastro e lista de contatos */
+
+.cadastro,
+.contatos {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* Formulário */
+
+form {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 170px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* Botão de adicionar */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Lista de contatos */
+
+#listaContatos {
+    list-style: none;
+}
+
+#listaContatos li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+#listaContatos li:last-child {
+    border-bottom: none;
+}
+
+#listaVazia {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 15px;
+}
+
+/* Mensagens de erro e sucesso */
+
+#mensagem {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#mensagem:not(:empty) {
+    margin-top: 15px;
+}
+
+.erro {
+    color: #dc2626;
+}
+
+.sucesso {
+    color: #15803d;
+}
+
+/* Ajustes para janelas menores */
+
+@media (max-width: 750px) {
+    form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    button {
+        width: 100%;
+    }
+}
