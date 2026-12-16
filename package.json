@@ -18,5 +18,8 @@
   ],
   "author": "Vitor Sâmile",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
 }
