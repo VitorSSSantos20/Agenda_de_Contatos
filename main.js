@@ -1,7 +1,6 @@
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
 const { criarRepositorio } = require('./repositorio')
-
-let repositorio
+const { criarService } = require('./service')
 
 function criarJanela() {
     const janela = new BrowserWindow({
@@ -19,10 +18,25 @@ function criarJanela() {
     janela.loadFile('index.html')
 }
 
+function configurarIPC(service) {
+
+    ipcMain.handle('listar-contatos', () => {
+        return service.listarContatos()
+    })
+
+    ipcMain.handle('cadastrar-contato', (evento, nome, telefone) => {
+        return service.cadastrarContato(nome, telefone)
+    })
+
+}
+
 app.whenReady().then(() => {
-    repositorio = criarRepositorio(app.getPath('userData'))
+    const repositorio = criarRepositorio(app.getPath('userData'))
+    const service = criarService(repositorio)
 
     repositorio.listarContatos()
+
+    configurarIPC(service)
 
     criarJanela()
 
