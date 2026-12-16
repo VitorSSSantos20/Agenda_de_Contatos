@@ -10,7 +10,7 @@ function criarService(repositorio) {
 
         if (!nome) {
             return {
-                sucesso: false,
+                ok: false,
                 mensagem: 'O nome é obrigatório.'
             }
         }
@@ -19,7 +19,7 @@ function criarService(repositorio) {
 
         if (!numero) {
             return {
-                sucesso: false,
+                ok: false,
                 mensagem: 'Informe um telefone válido.'
             }
         }
@@ -32,7 +32,7 @@ function criarService(repositorio) {
 
         if (telefoneDuplicado) {
             return {
-                sucesso: false,
+                ok: false,
                 mensagem: 'Este telefone já está cadastrado.'
             }
         }
@@ -45,7 +45,7 @@ function criarService(repositorio) {
         repositorio.salvarContato(contato)
 
         return {
-            sucesso: true,
+            ok: true,
             mensagem: 'Contato cadastrado com sucesso.'
         }
     }

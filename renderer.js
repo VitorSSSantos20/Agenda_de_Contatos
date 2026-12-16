@@ -68,9 +68,9 @@ formulario.addEventListener('submit', async (evento) => {
             telefone
         )
 
-        mostrarMensagem(resultado.mensagem, resultado.sucesso)
+        mostrarMensagem(resultado.mensagem, resultado.ok)
 
-        if (resultado.sucesso) {
+        if (resultado.ok) {
             formulario.reset()
             campoNome.focus()
 
@@ -97,6 +97,7 @@ carregarContatos().catch(erro => {
     mostrarMensagem('Erro ao carregar os contatos.', false)
     console.error(erro)
 })
+
 window.api.aoNovoContato(() => {
     limparMensagem()
     campoNome.focus()

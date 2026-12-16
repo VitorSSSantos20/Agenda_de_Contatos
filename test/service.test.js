@@ -23,7 +23,7 @@ test('Não deve cadastrar um contato sem nome', () => {
 
     const resultado = service.cadastrarContato('', '99999991234')
 
-    assert.equal(resultado.sucesso, false)
+    assert.equal(resultado.ok, false)
     assert.equal(resultado.mensagem, 'O nome é obrigatório.')
     assert.equal(repositorio.listarContatos().length, 0)
 })
@@ -34,7 +34,7 @@ test('Não deve aceitar um nome apenas com espaços', () => {
 
     const resultado = service.cadastrarContato('   ', '99999991234')
 
-    assert.equal(resultado.sucesso, false)
+    assert.equal(resultado.ok, false)
     assert.equal(resultado.mensagem, 'O nome é obrigatório.')
     assert.equal(repositorio.listarContatos().length, 0)
 })
@@ -45,7 +45,7 @@ test('Não deve cadastrar um contato sem telefone', () => {
 
     const resultado = service.cadastrarContato('Maria', '')
 
-    assert.equal(resultado.sucesso, false)
+    assert.equal(resultado.ok, false)
     assert.equal(resultado.mensagem, 'Informe um telefone válido.')
     assert.equal(repositorio.listarContatos().length, 0)
 })
@@ -61,7 +61,7 @@ test('Não deve permitir telefones duplicados', () => {
         '99999991234'
     )
 
-    assert.equal(resultado.sucesso, false)
+    assert.equal(resultado.ok, false)
     assert.equal(
         resultado.mensagem,
         'Este telefone já está cadastrado.'
@@ -78,7 +78,7 @@ test('Deve cadastrar um contato com dados válidos', () => {
         '99999991234'
     )
 
-    assert.equal(resultado.sucesso, true)
+    assert.equal(resultado.ok, true)
     assert.equal(
         resultado.mensagem,
         'Contato cadastrado com sucesso.'
