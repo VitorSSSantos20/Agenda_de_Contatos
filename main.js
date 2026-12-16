@@ -1,4 +1,7 @@
 const { app, BrowserWindow } = require('electron')
+const { criarRepositorio } = require('./repositorio')
+
+let repositorio
 
 function criarJanela() {
     const janela = new BrowserWindow({
@@ -17,6 +20,10 @@ function criarJanela() {
 }
 
 app.whenReady().then(() => {
+    repositorio = criarRepositorio(app.getPath('userData'))
+
+    repositorio.listarContatos()
+
     criarJanela()
 
     app.on('activate', () => {
